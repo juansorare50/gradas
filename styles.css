@@ -1,0 +1,198 @@
+/* styles.css: el ASPECTO de la web (colores, tamaños, espacios).
+   Escribimos primero los estilos para MÓVIL y al final, con @media,
+   los cambios para pantallas más grandes. Eso es "mobile first". */
+
+/* 1. VARIABLES: colores guardados con nombre para reutilizarlos.
+   Si cambias un color aquí, cambia en toda la web. */
+:root {
+  --verde-cesped: #0b6e3a;
+  --verde-oscuro: #06331c;
+  --blanco: #ffffff;
+  --gris-texto: #4a4a4a;
+  --fondo: #eef3ef;
+  --amarillo: #ffd23f;
+  --radio: 16px; /* redondeo de las esquinas */
+}
+
+/* 2. AJUSTES BÁSICOS */
+* {
+  box-sizing: border-box; /* el tamaño de una caja incluye su relleno y borde */
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--fondo);
+  color: var(--gris-texto);
+  line-height: 1.5;
+}
+
+/* 3. CABECERA: fondo verde con rayas, como un césped recién cortado */
+.cabecera {
+  background: repeating-linear-gradient(
+    90deg,
+    var(--verde-cesped) 0 40px,
+    #0d7a41 40px 80px
+  );
+  color: var(--blanco);
+  text-align: center;
+  padding: 32px 16px 28px;
+  border-bottom: 4px solid var(--amarillo);
+}
+
+.logo {
+  font-size: 1.8rem; /* rem = tamaño relativo a la letra base del navegador */
+  font-weight: 800;
+}
+
+.lema {
+  opacity: 0.9;
+  margin-top: 4px;
+}
+
+/* Botones de redes sociales */
+.redes {
+  display: flex;          /* coloca los botones en fila */
+  justify-content: center;
+  gap: 12px;              /* espacio entre botones */
+  margin-top: 20px;
+}
+
+.boton-red {
+  background-color: var(--blanco);
+  color: var(--verde-oscuro);
+  text-decoration: none;  /* quita el subrayado del enlace */
+  font-weight: 700;
+  padding: 10px 20px;
+  border-radius: 999px;   /* bordes totalmente redondos, forma de píldora */
+  transition: transform 0.2s;
+}
+
+.boton-red:hover {
+  transform: scale(1.05); /* crece un poco al pasar el ratón */
+}
+
+/* 4. CUADRÍCULA DE TARJETAS
+   En móvil: 1 columna. Más abajo, @media añade columnas en pantallas grandes. */
+main {
+  max-width: 1100px;
+  margin: 0 auto;         /* centra el contenido */
+  padding: 24px 16px;
+}
+
+.cuadricula {
+  display: grid;
+  grid-template-columns: 1fr; /* 1 columna que ocupa todo el ancho */
+  gap: 20px;
+}
+
+/* 5. TARJETA DE ESTADIO */
+.tarjeta {
+  background-color: var(--blanco);
+  border-radius: var(--radio);
+  overflow: hidden;        /* recorta lo que sobresalga de las esquinas redondas */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.tarjeta:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Recuadro de color que sustituye a la foto */
+.imagen {
+  height: 140px;
+  display: flex;
+  align-items: center;     /* centra el icono en vertical */
+  justify-content: center; /* centra el icono en horizontal */
+  font-size: 3.5rem;
+}
+
+/* Un color por estadio, inspirado en cada equipo.
+   Cuando tengas fotos, cambiarás este <div> por una etiqueta <img>. */
+.color-1 { background: linear-gradient(135deg, #f5f5f5, #c9b037); } /* Bernabéu */
+.color-2 { background: linear-gradient(135deg, #e30613, #ffffff); } /* San Mamés */
+.color-3 { background: linear-gradient(135deg, #004d98, #a50044); } /* Camp Nou */
+.color-4 { background: linear-gradient(135deg, #009c3b, #ffdf00); } /* Maracanã */
+.color-5 { background: linear-gradient(135deg, #fde100, #111111); } /* Signal Iduna Park */
+.color-6 { background: linear-gradient(135deg, #003b7a, #f2c200); } /* La Bombonera */
+
+.contenido {
+  padding: 18px 20px 22px;
+}
+
+.contenido h2 {
+  color: var(--verde-oscuro);
+  font-size: 1.35rem;
+}
+
+.lugar {
+  font-size: 0.95rem;
+  margin-bottom: 12px;
+}
+
+/* Datos (capacidad y año) en dos "cajitas" */
+.datos {
+  list-style: none;        /* quita los puntos de la lista */
+  display: flex;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.datos li {
+  flex: 1;                 /* cada cajita ocupa la mitad */
+  background-color: var(--fondo);
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-weight: 700;
+  color: var(--verde-oscuro);
+}
+
+.datos span {
+  display: block;          /* pone la etiqueta en su propia línea */
+  font-size: 0.75rem;
+  font-weight: 400;
+  text-transform: uppercase;
+  color: var(--gris-texto);
+}
+
+/* Curiosidad con una barra amarilla a la izquierda */
+.curiosidad {
+  border-left: 4px solid var(--amarillo);
+  padding-left: 12px;
+  font-size: 0.95rem;
+}
+
+.curiosidad::before {
+  content: "¿Sabías que...? ";
+  font-weight: 700;
+  color: var(--verde-cesped);
+}
+
+/* 6. PIE DE PÁGINA */
+.pie {
+  text-align: center;
+  padding: 24px 16px;
+  background-color: var(--verde-oscuro);
+  color: var(--blanco);
+  font-size: 0.9rem;
+}
+
+/* 7. PANTALLAS MÁS GRANDES
+   @media aplica estas reglas solo si la pantalla mide al menos ese ancho. */
+@media (min-width: 640px) {      /* tablets: 2 columnas */
+  .cuadricula {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .logo {
+    font-size: 2.4rem;
+  }
+}
+
+@media (min-width: 1000px) {     /* ordenador: 3 columnas */
+  .cuadricula {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

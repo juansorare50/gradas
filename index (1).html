@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<!-- index.html: el ESQUELETO de la web. Aquí va el contenido (textos, tarjetas, enlaces).
+     El aspecto visual (colores, tamaños, posiciones) está en styles.css. -->
+<html lang="es">
+<head>
+  <!-- <head>: información para el navegador. No se ve en la página. -->
+  <meta charset="UTF-8">
+  <!-- Esta línea es clave para móvil: hace que la web se adapte al ancho del teléfono -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gradas | Curiosidades de estadios de fútbol</title>
+  <meta name="description" content="Curiosidades sobre los estadios de fútbol más famosos del mundo.">
+  <!-- Enlazamos la hoja de estilos -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- CABECERA: nombre de la web y enlaces a redes sociales -->
+  <header class="cabecera">
+    <h1 class="logo">⚽ Gradas</h1>
+    <p class="lema">Curiosidades de los templos del fútbol</p>
+    <nav class="redes">
+      <!-- Sustituye "#" por la URL de tu perfil cuando la tengas -->
+      <a href="#" class="boton-red">TikTok</a>
+      <a href="#" class="boton-red">Instagram</a>
+    </nav>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main>
+    <!-- Cuadrícula de tarjetas. Cada <article> es un estadio.
+         Para añadir uno nuevo, copia un <article> entero y cambia los datos. -->
+    <section class="cuadricula">
+
+      <article class="tarjeta">
+        <!-- Recuadro de color en lugar de foto. La clase "color-1" decide el color (ver styles.css) -->
+        <div class="imagen color-1" aria-hidden="true">🏟️</div>
+        <div class="contenido">
+          <h2>Santiago Bernabéu</h2>
+          <p class="lugar">📍 Madrid, España</p>
+          <ul class="datos">
+            <!-- VERIFICAR: la capacidad tras la reforma varía según la fuente (unos 78.000-83.000) -->
+            <li><span>Capacidad</span> 83.186</li>
+            <li><span>Inauguración</span> 1947</li>
+          </ul>
+          <p class="curiosidad">Tras su reforma, el césped se puede recoger en piezas y guardar bajo tierra para usar el estadio en conciertos y otros eventos.</p>
+        </div>
+      </article>
+
+      <article class="tarjeta">
+        <div class="imagen color-2" aria-hidden="true">🏟️</div>
+        <div class="contenido">
+          <h2>San Mamés</h2>
+          <p class="lugar">📍 Bilbao, España</p>
+          <ul class="datos">
+            <!-- VERIFICAR: capacidad aproximada -->
+            <li><span>Capacidad</span> 53.289</li>
+            <!-- El estadio actual es de 2013; el antiguo San Mamés era de 1913 -->
+            <li><span>Inauguración</span> 2013</li>
+          </ul>
+          <p class="curiosidad">Le llaman "La Catedral". Su fachada se ilumina por la noche y puede cambiar de color.</p>
+        </div>
+      </article>
+
+      <article class="tarjeta">
+        <div class="imagen color-3" aria-hidden="true">🏟️</div>
+        <div class="contenido">
+          <h2>Spotify Camp Nou</h2>
+          <p class="lugar">📍 Barcelona, España</p>
+          <ul class="datos">
+            <!-- VERIFICAR: está en obras; antes tenía 99.354 asientos y tras la reforma serán unos 105.000 -->
+            <li><span>Capacidad</span> 99.354</li>
+            <li><span>Inauguración</span> 1957</li>
+          </ul>
+          <p class="curiosidad">Es el estadio de fútbol más grande de Europa por capacidad.</p>
+        </div>
+      </article>
+
+      <article class="tarjeta">
+        <div class="imagen color-4" aria-hidden="true">🏟️</div>
+        <div class="contenido">
+          <h2>Maracanã</h2>
+          <p class="lugar">📍 Río de Janeiro, Brasil</p>
+          <ul class="datos">
+            <!-- VERIFICAR: capacidad aproximada -->
+            <li><span>Capacidad</span> 78.838</li>
+            <li><span>Inauguración</span> 1950</li>
+          </ul>
+          <!-- VERIFICAR: la cifra de asistencia de 1950 varía según la fuente (entre 170.000 y 200.000) -->
+          <p class="curiosidad">En la final del Mundial de 1950, el famoso "Maracanazo", se juntaron cerca de 200.000 personas.</p>
+        </div>
+      </article>
+
+      <article class="tarjeta">
+        <div class="imagen color-5" aria-hidden="true">🏟️</div>
+        <div class="contenido">
+          <h2>Signal Iduna Park</h2>
+          <p class="lugar">📍 Dortmund, Alemania</p>
+          <ul class="datos">
+            <li><span>Capacidad</span> 81.365</li>
+            <li><span>Inauguración</span> 1974</li>
+          </ul>
+          <!-- VERIFICAR: unas 25.000 personas de pie en la grada sur -->
+          <p class="curiosidad">Su grada sur, el "Muro Amarillo", es la mayor grada de pie de Europa: unas 25.000 personas animando.</p>
+        </div>
+      </article>
+
+      <article class="tarjeta">
+        <div class="imagen color-6" aria-hidden="true">🏟️</div>
+        <div class="contenido">
+          <h2>La Bombonera</h2>
+          <p class="lugar">📍 Buenos Aires, Argentina</p>
+          <ul class="datos">
+            <!-- VERIFICAR: capacidad aproximada, las fuentes no coinciden -->
+            <li><span>Capacidad</span> 54.000</li>
+            <li><span>Inauguración</span> 1940</li>
+          </ul>
+          <p class="curiosidad">Uno de sus lados es casi plano y las gradas son muy empinadas. Por eso se dice: "La Bombonera no tiembla, late".</p>
+        </div>
+      </article>
+
+    </section>
+  </main>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="pie">
+    <p>Hecho con ⚽ y mucha pasión por el fútbol</p>
+  </footer>
+
+</body>
+</html>
